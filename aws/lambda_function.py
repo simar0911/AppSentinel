@@ -3,6 +3,7 @@ import json
 import boto3
 import base64
 from urllib.parse import unquote_plus
+from root_cause_engine import analyze_root_cause
 
 s3 = boto3.client("s3")
 
@@ -20,6 +21,8 @@ def analyze_logs(logs):
     else:
         status = "HEALTHY"
 
+    findings = analyze_root_cause(errors, warnings)
+
     return {
         "application": "AppSentinel",
         "total_lines": len(lines),
@@ -27,7 +30,8 @@ def analyze_logs(logs):
         "warning_count": len(warnings),
         "status": status,
         "errors": errors,
-        "warnings": warnings
+        "warnings": warnings,
+        "root_cause_analysis": findings
     }
 
 

@@ -28,3 +28,6 @@ Thumbs.db
 .terraform/
 *.tfstate
 *.tfstate.*
+
+# AWS Lambda deployment package
+*.zip

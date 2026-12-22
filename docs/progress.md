@@ -68,3 +68,18 @@
 - Health status: CRITICAL
 
 **Current milestone:** Event-driven and HTTP-based cloud log analysis.
+
+### Day 6 — Root Cause Analysis Engine
+
+- Developed a separate Python root-cause analysis module.
+- Implemented rule-based identification of database connectivity, memory resource, and performance issues.
+- Generated actionable recommendations for detected problems.
+- Introduced HIGH and MEDIUM priority classification.
+- Integrated the engine with AWS Lambda.
+- Packaged and deployed multiple Python modules using a ZIP deployment.
+- Verified root-cause analysis through API Gateway.
+- Verified automatic S3-triggered analysis through CloudWatch.
+
+**Status: Completed**
+
+**Outcome:** AppSentinel now performs automated log analysis, identifies potential root causes, classifies issue priorities, and generates troubleshooting recommendations.
