@@ -48,3 +48,23 @@
 - [ ] Human-approved remediation
 
 **Current milestone:** AWS-based automated log monitoring.
+
+## Phase 5: API Gateway Integration
+
+**Status: Completed**
+
+- [x] Created Amazon API Gateway HTTP API
+- [x] Configured `POST /analyze` route
+- [x] Integrated API Gateway with AWS Lambda
+- [x] Updated Lambda to support HTTP and S3 events
+- [x] Implemented JSON request and response handling
+- [x] Tested the live API using PowerShell
+- [x] Verified error and warning detection through HTTP
+
+**Verified API Test Results:**
+- Total lines: 5
+- Errors detected: 1
+- Warnings detected: 1
+- Health status: CRITICAL
+
+**Current milestone:** Event-driven and HTTP-based cloud log analysis.

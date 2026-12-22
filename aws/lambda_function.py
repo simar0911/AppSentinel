@@ -1,52 +1,69 @@
 
 import json
 import boto3
+import base64
 from urllib.parse import unquote_plus
 
 s3 = boto3.client("s3")
 
 
+def analyze_logs(logs):
+    lines = logs.splitlines()
+
+    errors = [line for line in lines if "ERROR" in line.upper()]
+    warnings = [line for line in lines if "WARNING" in line.upper()]
+
+    if errors:
+        status = "CRITICAL"
+    elif warnings:
+        status = "WARNING"
+    else:
+        status = "HEALTHY"
+
+    return {
+        "application": "AppSentinel",
+        "total_lines": len(lines),
+        "error_count": len(errors),
+        "warning_count": len(warnings),
+        "status": status,
+        "errors": errors,
+        "warnings": warnings
+    }
+
+
 def lambda_handler(event, context):
 
-    for record in event["Records"]:
+    # HTTP API request
+    if "requestContext" in event:
+
+        body = event.get("body") or "{}"
+
+        if event.get("isBase64Encoded"):
+            body = base64.b64decode(body).decode("utf-8")
+
+        data = json.loads(body)
+        logs = data.get("logs", "")
+
+        result = analyze_logs(logs)
+
+        return {
+            "statusCode": 200,
+            "headers": {"Content-Type": "application/json"},
+            "body": json.dumps(result)
+        }
+
+    # S3 upload event
+    for record in event.get("Records", []):
 
         bucket = record["s3"]["bucket"]["name"]
         key = unquote_plus(record["s3"]["object"]["key"])
 
-        response = s3.get_object(
-            Bucket=bucket,
-            Key=key
-        )
-
+        response = s3.get_object(Bucket=bucket, Key=key)
         logs = response["Body"].read().decode("utf-8")
-        lines = logs.splitlines()
 
-        errors = [
-            line for line in lines
-            if "ERROR" in line.upper()
-        ]
-
-        warnings = [
-            line for line in lines
-            if "WARNING" in line.upper()
-        ]
-
-        if errors:
-            status = "CRITICAL"
-        elif warnings:
-            status = "WARNING"
-        else:
-            status = "HEALTHY"
-
-        result = {
-            "application": "AppSentinel",
-            "bucket": bucket,
-            "file": key,
-            "total_lines": len(lines),
-            "error_count": len(errors),
-            "warning_count": len(warnings),
-            "status": status
-        }
+        result = analyze_logs(logs)
+        result["bucket"] = bucket
+        result["file"] = key
 
         print(json.dumps(result))
 
