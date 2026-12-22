@@ -1,0 +1,5 @@
+2026-12-22 10:00:00 INFO Application started
+2026-12-22 10:00:05 INFO Database connected
+2026-12-22 10:01:10 WARNING API response slow
+2026-12-22 10:02:15 ERROR Database connection failed
+2026-12-22 10:02:20 INFO Retry successful
