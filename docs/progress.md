@@ -129,3 +129,20 @@
 **Status: Completed**
 
 **Outcome:** AppSentinel can now automatically generate structured incident reports with unique IDs, severity, impact descriptions, related errors, and recommended corrective actions.
+
+
+### Day 10 — Application Health Monitoring & Scoring
+
+- Created a separate `health_engine.py` module.
+- Implemented rule-based application health scoring.
+- Introduced error-based and warning-based score deductions.
+- Added incident-level health penalties.
+- Implemented additional penalties for high-severity incidents.
+- Introduced HEALTHY, WARNING, and CRITICAL classifications.
+- Integrated health scoring with AWS Lambda.
+- Deployed the updated Lambda ZIP package.
+- Successfully tested health scoring through API Gateway.
+
+**Status: Completed**
+
+**Outcome:** AppSentinel can now calculate an application health score out of 100 and automatically classify application health based on detected errors, warnings, and incidents.

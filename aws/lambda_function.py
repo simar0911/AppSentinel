@@ -7,6 +7,7 @@ from root_cause_engine import analyze_root_cause
 from insights_engine import detect_repeated_errors
 from incident_engine import correlate_incidents
 from incident_report_engine import generate_incident_reports
+from health_engine import calculate_application_health
 
 s3 = boto3.client("s3")
 
@@ -28,6 +29,17 @@ def analyze_logs(logs):
     repeated_errors = detect_repeated_errors(errors)
     incidents = correlate_incidents(errors)
     incident_reports = generate_incident_reports(incidents)
+    high_severity_incidents = sum(
+        1 for incident in incidents
+        if incident.get("severity") == "HIGH"
+    )
+
+    health = calculate_application_health(
+        error_count=len(errors),
+        warning_count=len(warnings),
+        total_incidents=len(incidents),
+        high_severity_incidents=high_severity_incidents
+    )
 
     return {
         "application": "AppSentinel",
@@ -40,7 +52,9 @@ def analyze_logs(logs):
         "root_cause_analysis": findings,
         "repeated_errors": repeated_errors,
         "incidents": incidents,
-        "incident_reports": incident_reports
+        "incident_reports": incident_reports,
+        "application_health": health
+
     }
 
 
