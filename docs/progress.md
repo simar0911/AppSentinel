@@ -113,3 +113,19 @@
 **Status: Completed**
 
 **Outcome:** AppSentinel can now group related application errors into incidents, calculate incident-level error counts, and assign severity levels.
+
+### Day 9 — Smart Incident Reporting Engine
+
+- Created a separate `incident_report_engine.py` module.
+- Implemented automatic incident report generation.
+- Generated unique incident IDs.
+- Added incident summaries and impact descriptions.
+- Included severity levels and related error details.
+- Implemented category-based corrective recommendations.
+- Integrated incident reporting with AWS Lambda.
+- Deployed the updated Lambda ZIP package.
+- Successfully tested incident reports through API Gateway.
+
+**Status: Completed**
+
+**Outcome:** AppSentinel can now automatically generate structured incident reports with unique IDs, severity, impact descriptions, related errors, and recommended corrective actions.

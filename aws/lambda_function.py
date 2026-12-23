@@ -6,6 +6,7 @@ from urllib.parse import unquote_plus
 from root_cause_engine import analyze_root_cause
 from insights_engine import detect_repeated_errors
 from incident_engine import correlate_incidents
+from incident_report_engine import generate_incident_reports
 
 s3 = boto3.client("s3")
 
@@ -26,6 +27,7 @@ def analyze_logs(logs):
     findings = analyze_root_cause(errors, warnings)
     repeated_errors = detect_repeated_errors(errors)
     incidents = correlate_incidents(errors)
+    incident_reports = generate_incident_reports(incidents)
 
     return {
         "application": "AppSentinel",
@@ -37,7 +39,8 @@ def analyze_logs(logs):
         "warnings": warnings,
         "root_cause_analysis": findings,
         "repeated_errors": repeated_errors,
-        "incidents": incidents
+        "incidents": incidents,
+        "incident_reports": incident_reports
     }
 
 
