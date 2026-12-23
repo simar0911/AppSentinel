@@ -98,3 +98,18 @@
 **Status: Completed**
 
 **Outcome:** AppSentinel can now detect repeated application errors, count their occurrences, classify severity, and generate additional insights alongside root-cause analysis.
+
+### Day 8 — Incident Correlation Engine
+
+- Created a separate `incident_engine.py` module.
+- Implemented category-based incident correlation.
+- Grouped related database, memory, timeout, API, and general errors.
+- Calculated incident-level error counts.
+- Introduced incident severity classification.
+- Integrated incident correlation with AWS Lambda.
+- Deployed the updated Lambda ZIP package.
+- Successfully tested incident grouping through API Gateway.
+
+**Status: Completed**
+
+**Outcome:** AppSentinel can now group related application errors into incidents, calculate incident-level error counts, and assign severity levels.
