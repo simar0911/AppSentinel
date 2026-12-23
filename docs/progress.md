@@ -83,3 +83,18 @@
 **Status: Completed**
 
 **Outcome:** AppSentinel now performs automated log analysis, identifies potential root causes, classifies issue priorities, and generates troubleshooting recommendations.
+
+### Day 7 — Intelligent Insights Engine
+
+- Created a separate `insights_engine.py` module.
+- Implemented repeated error detection using Python Counter.
+- Identified recurring errors and calculated occurrence counts.
+- Added severity classification and explanatory insights.
+- Integrated the Insights Engine with AWS Lambda.
+- Updated and deployed the Lambda ZIP package.
+- Fixed and validated a Python syntax error.
+- Successfully tested repeated error detection through API Gateway.
+
+**Status: Completed**
+
+**Outcome:** AppSentinel can now detect repeated application errors, count their occurrences, classify severity, and generate additional insights alongside root-cause analysis.

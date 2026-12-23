@@ -4,6 +4,7 @@ import boto3
 import base64
 from urllib.parse import unquote_plus
 from root_cause_engine import analyze_root_cause
+from insights_engine import detect_repeated_errors
 
 s3 = boto3.client("s3")
 
@@ -22,6 +23,7 @@ def analyze_logs(logs):
         status = "HEALTHY"
 
     findings = analyze_root_cause(errors, warnings)
+    repeated_errors = detect_repeated_errors(errors)
 
     return {
         "application": "AppSentinel",
@@ -31,7 +33,8 @@ def analyze_logs(logs):
         "status": status,
         "errors": errors,
         "warnings": warnings,
-        "root_cause_analysis": findings
+        "root_cause_analysis": findings,
+        "repeated_errors": repeated_errors
     }
 
 
