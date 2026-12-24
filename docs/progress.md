@@ -163,3 +163,21 @@
 **Status: Completed**
 
 **Outcome:** AppSentinel can now automatically generate structured alerts based on incident severity, assign priority levels, and provide recommended corrective actions.
+
+### Day 12 — Application Performance Monitoring Engine
+
+- Created a separate `performance_engine.py` module.
+- Implemented response-time extraction from application logs.
+- Added automatic conversion of seconds into milliseconds.
+- Implemented average response-time calculation.
+- Implemented maximum response-time calculation.
+- Added slow-request detection using a configurable threshold.
+- Introduced HEALTHY, WARNING, and CRITICAL performance classifications.
+- Added data-quality reporting when numeric duration data is unavailable.
+- Integrated performance analysis with AWS Lambda.
+- Deployed the updated Lambda ZIP package.
+- Successfully tested performance monitoring through API Gateway.
+
+**Status: Completed**
+
+**Outcome:** AppSentinel can now analyze logged request durations, calculate performance metrics, identify slow requests, and classify application performance.

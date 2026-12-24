@@ -9,6 +9,7 @@ from incident_engine import correlate_incidents
 from incident_report_engine import generate_incident_reports
 from health_engine import calculate_application_health
 from alert_engine import generate_alerts
+from performance_engine import analyze_performance
 
 s3 = boto3.client("s3")
 
@@ -31,6 +32,7 @@ def analyze_logs(logs):
     incidents = correlate_incidents(errors)
     incident_reports = generate_incident_reports(incidents)
     alerts = generate_alerts(incident_reports)
+    performance_analysis = analyze_performance(logs)
     high_severity_incidents = sum(
         1 for incident in incidents
         if incident.get("severity") == "HIGH"
@@ -56,7 +58,8 @@ def analyze_logs(logs):
         "incidents": incidents,
         "incident_reports": incident_reports,
         "application_health": health,
-        "alerts": alerts
+        "alerts": alerts,
+        "performance_analysis": performance_analysis
 
     }
 
