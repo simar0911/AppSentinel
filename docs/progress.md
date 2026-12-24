@@ -146,3 +146,20 @@
 **Status: Completed**
 
 **Outcome:** AppSentinel can now calculate an application health score out of 100 and automatically classify application health based on detected errors, warnings, and incidents.
+
+
+### Day 11 — Intelligent Alert & Notification Engine
+
+- Created a separate `alert_engine.py` module.
+- Implemented automatic alert generation from incident reports.
+- Introduced CRITICAL, WARNING, and INFO alert priorities.
+- Generated unique alert IDs linked to incident IDs.
+- Added incident severity and descriptive alert messages.
+- Included recommended corrective actions.
+- Integrated alert generation with AWS Lambda.
+- Deployed the updated Lambda ZIP package.
+- Successfully tested alert generation through API Gateway.
+
+**Status: Completed**
+
+**Outcome:** AppSentinel can now automatically generate structured alerts based on incident severity, assign priority levels, and provide recommended corrective actions.
