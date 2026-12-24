@@ -181,3 +181,19 @@
 **Status: Completed**
 
 **Outcome:** AppSentinel can now analyze logged request durations, calculate performance metrics, identify slow requests, and classify application performance.
+
+### Day 13 — Predictive Failure Detection Engine
+
+- Created a separate `prediction_engine.py` module.
+- Implemented recurring error pattern detection.
+- Added repeated warning pattern analysis.
+- Introduced combined error and warning activity detection.
+- Implemented HIGH and MEDIUM risk classifications.
+- Generated predictive insights and recommended actions.
+- Integrated predictive analysis with AWS Lambda.
+- Deployed the updated Lambda ZIP package.
+- Successfully tested predictive failure detection through API Gateway.
+
+**Status: Completed**
+
+**Outcome:** AppSentinel can now identify recurring application failure patterns, detect repeated performance warnings, and generate rule-based predictive risk insights.
