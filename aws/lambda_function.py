@@ -12,6 +12,7 @@ from alert_engine import generate_alerts
 from performance_engine import analyze_performance
 from prediction_engine import predict_failures
 from recovery_engine import generate_recovery_plans
+from reliability_engine import generate_reliability_report
 
 s3 = boto3.client("s3")
 
@@ -49,6 +50,13 @@ def analyze_logs(logs):
         high_severity_incidents=high_severity_incidents
     )
 
+    reliability_report = generate_reliability_report(
+        health,
+        incidents,
+        alerts,
+        recovery_plans
+    )
+
     return {
         "application": "AppSentinel",
         "total_lines": len(lines),
@@ -65,7 +73,8 @@ def analyze_logs(logs):
         "application_health": health,
         "alerts": alerts,
         "performance_analysis": performance_analysis,
-        "failure_predictions": failure_predictions
+        "failure_predictions": failure_predictions,
+        "reliability_report": reliability_report
 
     }
 
