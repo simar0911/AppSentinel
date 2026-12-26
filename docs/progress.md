@@ -261,3 +261,20 @@
 **Status: Completed**
 
 **Outcome:** AppSentinel can now map detected incidents to predefined application dependencies and identify potentially affected components.
+
+### Day 18 — Intelligent Blast Radius Analysis Engine
+
+- Created a separate `blast_radius_engine.py` module.
+- Implemented dependency-based blast radius estimation.
+- Integrated incident prioritization with dependency analysis.
+- Calculated potential affected component counts.
+- Introduced blast radius impact scoring.
+- Added SEVERE, HIGH, MODERATE, and LOW impact classifications.
+- Generated incident-specific impact summaries.
+- Integrated blast radius analysis with AWS Lambda.
+- Deployed the updated Lambda ZIP package.
+- Successfully tested blast radius analysis through API Gateway.
+
+**Status: Completed**
+
+**Outcome:** AppSentinel can now estimate the potential impact of application incidents by combining dependency relationships and incident priorities.

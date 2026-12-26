@@ -15,6 +15,7 @@ from recovery_engine import generate_recovery_plans
 from reliability_engine import generate_reliability_report
 from priority_engine import prioritize_incidents
 from dependency_engine import analyze_dependencies
+from blast_radius_engine import analyze_blast_radius
 
 s3 = boto3.client("s3")
 
@@ -39,6 +40,10 @@ def analyze_logs(logs):
     recovery_plans = generate_recovery_plans(incident_reports)
     incident_prioritization = prioritize_incidents(incident_reports)
     dependency_analysis = analyze_dependencies(incident_reports)
+    blast_radius_analysis = analyze_blast_radius(
+    dependency_analysis,
+    incident_prioritization
+    )
     alerts = generate_alerts(incident_reports)
     performance_analysis = analyze_performance(logs)
     failure_predictions = predict_failures(errors, warnings)
@@ -76,6 +81,7 @@ def analyze_logs(logs):
         "recovery_plans": recovery_plans,
         "incident_prioritization": incident_prioritization,
         "dependency_analysis": dependency_analysis,
+        "blast_radius_analysis": blast_radius_analysis,
         "application_health": health,
         "alerts": alerts,
         "performance_analysis": performance_analysis,
