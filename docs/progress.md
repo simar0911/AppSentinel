@@ -197,3 +197,19 @@
 **Status: Completed**
 
 **Outcome:** AppSentinel can now identify recurring application failure patterns, detect repeated performance warnings, and generate rule-based predictive risk insights.
+
+### Day 14 — Application Reliability & Recovery Engine
+
+- Created a separate `recovery_engine.py` module.
+- Implemented incident-based recovery strategy generation.
+- Added recovery recommendations for DATABASE, MEMORY, TIMEOUT, API, and GENERAL incidents.
+- Introduced CRITICAL, HIGH, and NORMAL recovery priorities.
+- Generated structured recovery plans with unique recovery IDs.
+- Integrated recovery recommendations with AWS Lambda.
+- Added manual approval safeguards for recovery actions.
+- Deployed the updated Lambda ZIP package.
+- Successfully tested recovery plan generation through API Gateway.
+
+**Status: Completed**
+
+**Outcome:** AppSentinel can now generate prioritized, incident-specific recovery plans with recommended corrective steps and manual approval safeguards.
