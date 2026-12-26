@@ -16,6 +16,7 @@ from reliability_engine import generate_reliability_report
 from priority_engine import prioritize_incidents
 from dependency_engine import analyze_dependencies
 from blast_radius_engine import analyze_blast_radius
+from service_monitor_engine import monitor_services
 
 s3 = boto3.client("s3")
 
@@ -47,6 +48,7 @@ def analyze_logs(logs):
     alerts = generate_alerts(incident_reports)
     performance_analysis = analyze_performance(logs)
     failure_predictions = predict_failures(errors, warnings)
+    service_monitoring = monitor_services(logs)
     high_severity_incidents = sum(
         1 for incident in incidents
         if incident.get("severity") == "HIGH"
@@ -86,6 +88,7 @@ def analyze_logs(logs):
         "alerts": alerts,
         "performance_analysis": performance_analysis,
         "failure_predictions": failure_predictions,
+        "service_monitoring": service_monitoring,
         "reliability_report": reliability_report
 
     }

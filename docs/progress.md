@@ -278,3 +278,18 @@
 **Status: Completed**
 
 **Outcome:** AppSentinel can now estimate the potential impact of application incidents by combining dependency relationships and incident priorities.
+
+### Day 19 — Advanced Service Monitoring Engine
+
+- Created a separate `service_monitor_engine.py` module.
+- Implemented monitoring for five predefined application services.
+- Added service-specific event, error, and warning counts.
+- Introduced CRITICAL, WARNING, HEALTHY, and NO_DATA statuses.
+- Integrated service monitoring with AWS Lambda.
+- Added service monitoring results to the API response.
+- Deployed the updated Lambda ZIP package.
+- Successfully tested service monitoring through API Gateway.
+
+**Status: Completed**
+
+**Outcome:** AppSentinel can now independently monitor predefined application services and generate service-level health reports using application logs.
