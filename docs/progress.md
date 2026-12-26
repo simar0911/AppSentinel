@@ -246,3 +246,18 @@
 **Status: Completed**
 
 **Outcome:** AppSentinel can now rank application incidents based on impact, severity, and error frequency, helping identify which issues should be investigated first.
+
+### Day 17 — Application Dependency Analysis Engine
+
+- Created a separate `dependency_engine.py` module.
+- Implemented application component dependency mapping.
+- Added incident-based dependency analysis.
+- Identified potentially affected application components.
+- Generated dependency impact assessments.
+- Integrated dependency analysis with AWS Lambda.
+- Deployed the updated Lambda ZIP package.
+- Successfully tested dependency analysis through API Gateway.
+
+**Status: Completed**
+
+**Outcome:** AppSentinel can now map detected incidents to predefined application dependencies and identify potentially affected components.
