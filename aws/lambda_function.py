@@ -13,6 +13,7 @@ from performance_engine import analyze_performance
 from prediction_engine import predict_failures
 from recovery_engine import generate_recovery_plans
 from reliability_engine import generate_reliability_report
+from priority_engine import prioritize_incidents
 
 s3 = boto3.client("s3")
 
@@ -35,6 +36,7 @@ def analyze_logs(logs):
     incidents = correlate_incidents(errors)
     incident_reports = generate_incident_reports(incidents)
     recovery_plans = generate_recovery_plans(incident_reports)
+    incident_prioritization = prioritize_incidents(incident_reports)
     alerts = generate_alerts(incident_reports)
     performance_analysis = analyze_performance(logs)
     failure_predictions = predict_failures(errors, warnings)
@@ -70,6 +72,7 @@ def analyze_logs(logs):
         "incidents": incidents,
         "incident_reports": incident_reports,
         "recovery_plans": recovery_plans,
+        "incident_prioritization": incident_prioritization,
         "application_health": health,
         "alerts": alerts,
         "performance_analysis": performance_analysis,

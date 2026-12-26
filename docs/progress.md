@@ -229,3 +229,20 @@
 **Status: Completed**
 
 **Outcome:** AppSentinel can now generate a consolidated application reliability report using health scores, incidents, alerts, and recovery recommendations.
+
+### Day 16 — Intelligent Incident Prioritization Engine
+
+- Created a separate `priority_engine.py` module.
+- Implemented incident impact scoring.
+- Added severity-based priority classification.
+- Integrated incident frequency into impact scoring.
+- Introduced CRITICAL, HIGH, MEDIUM, and LOW priority levels.
+- Implemented automatic incident ranking by impact score.
+- Generated prioritized investigation recommendations.
+- Integrated incident prioritization with AWS Lambda.
+- Deployed the updated Lambda ZIP package.
+- Successfully tested prioritization through API Gateway.
+
+**Status: Completed**
+
+**Outcome:** AppSentinel can now rank application incidents based on impact, severity, and error frequency, helping identify which issues should be investigated first.
