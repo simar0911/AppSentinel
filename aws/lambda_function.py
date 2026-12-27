@@ -17,6 +17,7 @@ from priority_engine import prioritize_incidents
 from dependency_engine import analyze_dependencies
 from blast_radius_engine import analyze_blast_radius
 from service_monitor_engine import monitor_services
+from observability_engine import generate_observability_report
 
 s3 = boto3.client("s3")
 
@@ -67,6 +68,13 @@ def analyze_logs(logs):
         alerts,
         recovery_plans
     )
+    observability_report = generate_observability_report(
+    service_monitoring,
+    health,
+    performance_analysis,
+    incidents,
+    alerts
+    )
 
     return {
         "application": "AppSentinel",
@@ -89,6 +97,7 @@ def analyze_logs(logs):
         "performance_analysis": performance_analysis,
         "failure_predictions": failure_predictions,
         "service_monitoring": service_monitoring,
+        "observability_report": observability_report,
         "reliability_report": reliability_report
 
     }

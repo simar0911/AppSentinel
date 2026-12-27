@@ -293,3 +293,19 @@
 **Status: Completed**
 
 **Outcome:** AppSentinel can now independently monitor predefined application services and generate service-level health reports using application logs.
+
+### Day 20 — Application Observability Engine
+
+- Created a separate `observability_engine.py` module.
+- Combined service monitoring and application health results.
+- Integrated performance monitoring status.
+- Consolidated incident and alert information.
+- Implemented overall application status classification.
+- Generated a structured observability report.
+- Integrated observability reporting with AWS Lambda.
+- Deployed the updated Lambda ZIP package.
+- Successfully tested observability reporting through API Gateway.
+
+**Status: Completed**
+
+**Outcome:** AppSentinel can now generate a consolidated application observability report by combining service health, application health, performance, incidents, and alerts.
