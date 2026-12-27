@@ -19,6 +19,7 @@ from blast_radius_engine import analyze_blast_radius
 from service_monitor_engine import monitor_services
 from observability_engine import generate_observability_report
 from incident_trend_engine import analyze_incident_trends
+from genai_engine import build_model_request
 
 s3 = boto3.client("s3")
 
@@ -78,7 +79,7 @@ def analyze_logs(logs):
     alerts
     )
 
-    return {
+    result = {
         "application": "AppSentinel",
         "total_lines": len(lines),
         "error_count": len(errors),
@@ -102,8 +103,11 @@ def analyze_logs(logs):
         "service_monitoring": service_monitoring,
         "observability_report": observability_report,
         "reliability_report": reliability_report
-
     }
+
+    result["genai_request"] = build_model_request(result)
+
+    return result
 
 
 def lambda_handler(event, context):

@@ -732,7 +732,7 @@ button {
   color: #a99ad0;
 }
 
-.service-indicator > div {
+.service-indicator>div {
   display: flex;
   flex-direction: column;
   gap: 4px;
@@ -746,7 +746,7 @@ button {
   line-height: 1.4;
 }
 
-.service-indicator > div span {
+.service-indicator>div span {
   color: #85879a;
   font-size: 10px;
   line-height: 1.4;
@@ -1116,4 +1116,77 @@ button {
   .dashboard-footer {
     flex-wrap: wrap;
   }
+}
+
+/* Log Analyzer */
+
+.log-analyzer-panel {
+  padding: 26px;
+}
+
+.log-input-section {
+  margin-top: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.log-input-section label {
+  color: #e5e5ef;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.log-input-section textarea {
+  width: 100%;
+  min-height: 260px;
+  resize: vertical;
+  padding: 18px;
+  border: 1px solid #34384b;
+  border-radius: 12px;
+  background: #10121c;
+  color: #e5e5ef;
+  font-family: monospace;
+  font-size: 13px;
+  line-height: 1.7;
+  outline: none;
+}
+
+.log-input-section textarea:focus {
+  border-color: #9b7cff;
+}
+
+.log-input-section textarea::placeholder {
+  color: #777d91;
+}
+
+.log-input-section button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.api-error {
+  color: #ff7777;
+  font-size: 13px;
+}
+
+.analysis-results {
+  margin-top: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.analysis-results pre {
+  margin-top: 16px;
+  padding: 18px;
+  background: #10121c;
+  border: 1px solid #34384b;
+  border-radius: 10px;
+  color: #c8c4df;
+  font-size: 12px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  overflow-x: auto;
 }
