@@ -18,6 +18,7 @@ from dependency_engine import analyze_dependencies
 from blast_radius_engine import analyze_blast_radius
 from service_monitor_engine import monitor_services
 from observability_engine import generate_observability_report
+from incident_trend_engine import analyze_incident_trends
 
 s3 = boto3.client("s3")
 
@@ -38,6 +39,7 @@ def analyze_logs(logs):
     findings = analyze_root_cause(errors, warnings)
     repeated_errors = detect_repeated_errors(errors)
     incidents = correlate_incidents(errors)
+    incident_trends = analyze_incident_trends(incidents)
     incident_reports = generate_incident_reports(incidents)
     recovery_plans = generate_recovery_plans(incident_reports)
     incident_prioritization = prioritize_incidents(incident_reports)
@@ -87,6 +89,7 @@ def analyze_logs(logs):
         "root_cause_analysis": findings,
         "repeated_errors": repeated_errors,
         "incidents": incidents,
+        "incident_trends": incident_trends,
         "incident_reports": incident_reports,
         "recovery_plans": recovery_plans,
         "incident_prioritization": incident_prioritization,

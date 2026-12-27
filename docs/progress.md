@@ -309,3 +309,19 @@
 **Status: Completed**
 
 **Outcome:** AppSentinel can now generate a consolidated application observability report by combining service health, application health, performance, incidents, and alerts.
+
+### Day 21 — Intelligent Incident Trend Analysis Engine
+
+- Created a separate `incident_trend_engine.py` module.
+- Implemented incident category distribution analysis.
+- Added severity distribution analysis.
+- Identified recurring incident categories.
+- Detected the most frequent incident category.
+- Generated recommendations based on recurring patterns and severity.
+- Integrated incident trend analysis with AWS Lambda.
+- Added trend analysis results to the API response.
+- Successfully deployed and tested through API Gateway.
+
+**Status: Completed**
+
+**Outcome:** AppSentinel can now analyze incident patterns, identify recurring failure categories, measure severity distribution, and generate investigation recommendations.
