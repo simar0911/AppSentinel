@@ -643,6 +643,101 @@ WARNING: API response slow`}
                 </button>
               </div>
             </section>
+          ) : activePage === 'Services' ? (
+            <section className="services-page">
+              <section className="metric-grid">
+                <MetricCard
+                  title="Monitored services"
+                  value={analysis?.service_monitoring?.total_services ?? analysis?.service_monitoring?.service_reports?.length ?? 0}
+                  note="Services identified by AWS analysis"
+                  icon={Boxes}
+                  tone="purple"
+                />
+                <MetricCard
+                  title="Healthy services"
+                  value={(analysis?.service_monitoring?.service_reports || []).filter(service => service.service_status === 'HEALTHY').length}
+                  note="Operating normally"
+                  icon={ShieldCheck}
+                  tone="blue"
+                />
+                <MetricCard
+                  title="Warning services"
+                  value={(analysis?.service_monitoring?.service_reports || []).filter(service => service.service_status === 'WARNING').length}
+                  note="Require attention"
+                  icon={AlertTriangle}
+                  tone="amber"
+                />
+                <MetricCard
+                  title="Critical services"
+                  value={(analysis?.service_monitoring?.service_reports || []).filter(service => service.service_status === 'CRITICAL').length}
+                  note="Require investigation"
+                  icon={ShieldAlert}
+                  tone="red"
+                />
+              </section>
+
+              <section className="panel services-monitoring-panel">
+                <div className="panel-heading">
+                  <div>
+                    <h2>Service Health Overview</h2>
+                    <p>Service-level insights from the latest AWS log analysis.</p>
+                  </div>
+                  <span className="critical-pill">
+                    {analysis ? 'AWS ANALYSIS' : 'AWAITING DATA'}
+                  </span>
+                </div>
+
+                {!analysis ? (
+                  <div className="services-empty-state">
+                    <div className="placeholder-icon">
+                      <Activity size={28} />
+                    </div>
+                    <h3>No service data available</h3>
+                    <p>Submit application logs to discover services and monitor their health.</p>
+                    <button
+                      className="primary-button"
+                      onClick={() => setActivePage('Log Analyzer')}
+                    >
+                      Analyze application logs <Zap size={15} />
+                    </button>
+                  </div>
+                ) : (
+                  <div className="service-list">
+                    <div className="services-table-heading">
+                      <span>SERVICE</span>
+                      <span>EVENTS</span>
+                      <span>ERRORS</span>
+                      <span>WARNINGS</span>
+                      <span>HEALTH STATUS</span>
+                    </div>
+                    {analysis.service_monitoring?.service_reports?.length ? (
+                      analysis.service_monitoring.service_reports.map((service, index) => {
+                        const status = String(service.service_status || 'NO_DATA').toLowerCase()
+                        return (
+                          <div className="service-row services-detail-row" key={service.service_name || index}>
+                            <div className="service-indicator">
+                              <span className={`service-dot ${status}`} />
+                              <div>
+                                <strong>{service.service_name || 'Unnamed service'}</strong>
+                                <span>Application component</span>
+                              </div>
+                            </div>
+                            <span className="service-number">{service.total_events ?? 0}</span>
+                            <span className="service-number error-number">{service.error_count ?? 0}</span>
+                            <span className="service-number warning-number">{service.warning_count ?? 0}</span>
+                            <span className={`service-status ${status}`}>
+                              {String(service.service_status || 'NO_DATA').replaceAll('_', ' ')}
+                            </span>
+                          </div>
+                        )
+                      })
+                    ) : (
+                      <p className="services-empty-message">No service reports were returned by the latest analysis.</p>
+                    )}
+                  </div>
+                )}
+              </section>
+            </section>
           ) : (
             <section className="panel placeholder-panel">
               <div className="placeholder-icon">
