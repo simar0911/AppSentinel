@@ -1190,3 +1190,54 @@ button {
   overflow-wrap: anywhere;
   overflow-x: auto;
 }
+
+/* Expandable Incident Details */
+
+.incident-item {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.incident-details {
+  padding: 0 16px 14px;
+  background: rgba(255, 255, 255, 0.015);
+}
+
+.incident-details summary {
+  cursor: pointer;
+  color: #a78bfa;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 10px 0;
+  list-style: none;
+  transition: color 0.2s ease;
+}
+
+.incident-details summary:hover {
+  color: #c4b5fd;
+}
+
+.incident-details summary::before {
+  content: '＋';
+  margin-right: 8px;
+}
+
+.incident-details[open] summary::before {
+  content: '−';
+}
+
+.incident-details ul {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0 0;
+}
+
+.incident-details li {
+  padding: 10px 14px;
+  margin-bottom: 6px;
+  border-radius: 8px;
+  background: rgba(239, 68, 68, 0.06);
+  border: 1px solid rgba(239, 68, 68, 0.12);
+  color: #d1d5db;
+  font-size: 12px;
+  font-family: monospace;
+}

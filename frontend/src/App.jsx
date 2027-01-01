@@ -37,7 +37,7 @@ import './App.css'
 const navigation = [
   { label: 'Overview', icon: LayoutDashboard },
   { label: 'Log Analyzer', icon: Activity },
-  { label: 'Incidents', icon: AlertTriangle, count: '2' },
+  { label: 'Incidents', icon: AlertTriangle },
   { label: 'Services', icon: Boxes },
   { label: 'Performance', icon: Gauge },
   { label: 'Observability', icon: BrainCircuit },
@@ -142,7 +142,11 @@ function App() {
             >
               <Icon size={18} strokeWidth={1.8} />
               <span>{label}</span>
-              {count && <span className="nav-count">{count}</span>}
+              {label === 'Incidents' && (analysis?.incidents?.length ?? 0) > 0 && (
+                <span className="nav-count">
+                  {analysis.incidents.length}
+                </span>
+              )}
             </button>
           ))}
         </nav>
@@ -320,8 +324,8 @@ function App() {
                         <i className="legend-dot healthy" />
                         {analysis
                           ? analysis.service_monitoring.service_reports.filter(
-                              service => service.service_status === 'HEALTHY'
-                            ).length
+                            service => service.service_status === 'HEALTHY'
+                          ).length
                           : 1} Healthy
                       </span>
 
@@ -329,8 +333,8 @@ function App() {
                         <i className="legend-dot warnings" />
                         {analysis
                           ? analysis.service_monitoring.service_reports.filter(
-                              service => service.service_status === 'WARNING'
-                            ).length
+                            service => service.service_status === 'WARNING'
+                          ).length
                           : 2} Warning
                       </span>
 
@@ -338,8 +342,8 @@ function App() {
                         <i className="legend-dot errors" />
                         {analysis
                           ? analysis.service_monitoring.service_reports.filter(
-                              service => service.service_status === 'CRITICAL'
-                            ).length
+                            service => service.service_status === 'CRITICAL'
+                          ).length
                           : 2} Critical
                       </span>
 
@@ -347,8 +351,8 @@ function App() {
                         <i className="legend-dot" />
                         {analysis
                           ? analysis.service_monitoring.service_reports.filter(
-                              service => service.service_status === 'NO_DATA'
-                            ).length
+                            service => service.service_status === 'NO_DATA'
+                          ).length
                           : 0} No Data
                       </span>
                     </div>
@@ -548,12 +552,113 @@ WARNING: API response slow`}
                 </div>
               )}
             </section>
+          ) : activePage === 'Incidents' ? (
+            <section className="panel incidents-panel">
+              <div className="panel-heading">
+                <div>
+                  <h2>Incident Management Center</h2>
+                  <p>Investigate and prioritize detected application incidents.</p>
+                </div>
+                <span className="critical-pill">
+                  {analysis?.incidents?.length ?? 0} DETECTED
+                </span>
+              </div>
+
+              {!analysis ? (
+                <p>Submit application logs through Log Analyzer to view live incidents.</p>
+              ) : analysis.incidents?.length ? (
+                <div className="incident-table">
+                  <div className="table-head">
+                    <span>INCIDENT</span>
+                    <span>SERVICE</span>
+                    <span>SEVERITY</span>
+                    <span>DETECTED</span>
+                  </div>
+
+                  {analysis.incidents.map((incident, index) => {
+                    const id = incident.incident_id || `AS-${index + 1}`
+
+                    const type = String(
+                      incident.incident_type || 'GENERAL'
+                    ).trim().toUpperCase()
+
+                    const name = `${type.charAt(0)}${type.slice(1).toLowerCase()} Incident`
+
+                    const relatedErrors = incident.related_errors || []
+
+                    const serviceMap = {
+                      DATABASE: 'Database Service',
+                      MEMORY: 'Memory / Infrastructure',
+                      GENERAL: 'Payment Service',
+                    }
+
+                    const service = serviceMap[type] || 'Application Service'
+
+                    const severity = String(incident.severity || 'UNKNOWN')
+
+                    return (
+                      <div className="incident-item" key={id}>
+                        <div className="table-row">
+                          <div className="incident-name">
+                            <strong>{name}</strong>
+                            <span>
+                              {id} · {incident.error_count ?? relatedErrors.length} errors
+                            </span>
+                          </div>
+
+                          <span>{service}</span>
+
+                          <span>
+                            <i className={`severity-dot ${severity.toLowerCase()}`} />
+                            {severity}
+                          </span>
+
+                          <span>Latest analysis</span>
+                        </div>
+
+                        <details className="incident-details">
+                          <summary>View error details</summary>
+
+                          <ul>
+                            {relatedErrors.map((error, errorIndex) => (
+                              <li key={errorIndex}>{error}</li>
+                            ))}
+                          </ul>
+                        </details>
+                      </div>
+                    )
+                  })}
+
+                </div>
+              ) : (
+                <p>No incidents were detected in the latest analysis.</p>
+              )}
+
+              <div style={{ marginTop: '24px' }}>
+                <button
+                  className="secondary-button"
+                  onClick={() => setActivePage('Log Analyzer')}
+                >
+                  Analyze more logs
+                </button>
+              </div>
+            </section>
           ) : (
             <section className="panel placeholder-panel">
-              <div className="placeholder-icon"><Activity size={28} /></div>
+              <div className="placeholder-icon">
+                <Activity size={28} />
+              </div>
               <h2>{activePage}</h2>
-              <p>This workspace is being prepared. The dashboard navigation is active; we'll build and connect this module in the upcoming frontend steps.</p>
-              <button className="secondary-button" onClick={() => setActivePage('Overview')}>Return to overview</button>
+              <p>
+                This workspace is being prepared. The dashboard navigation is active;
+                we'll build and connect this module in the upcoming frontend steps.
+              </p>
+              <button
+                className="secondary-button"
+                onClick={() => setActivePage('Overview')}
+              >
+                Return to overview
+              </button>
             </section>
           )}
 
